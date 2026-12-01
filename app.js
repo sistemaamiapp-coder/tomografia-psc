@@ -251,6 +251,9 @@
     for (let n = 1; n < next; n++) {
       if (!used.has(n)) return n;
     }
+    // Um zeramento no meio do mês recoloca o contador em 1; o número não pode
+    // ser reemitido enquanto existir registro lancado com ele.
+    while (used.has(next)) next++;
     return next;
   }
 
@@ -1661,14 +1664,14 @@
       confirmDialog({
         eyebrow: 'Numeração sequencial',
         title: 'Zerar Sequencial',
-        message: `O próximo exame registrado em <strong>${label}</strong> receberá o número <strong>#1</strong>.`,
-        warning: 'Os registros já lançados permanecem com os números atuais. A numeração mensal recomeça a partir do próximo lançamento.',
+        message: `A numeração de <strong>${label}</strong> volta ao início e o próximo exame recebe o primeiro número livre do mês.`,
+        warning: 'Os registros já lançados mantêm os números atuais. Sem nenhum registro no mês, o próximo exame volta a ser o <strong>#1</strong>.',
         confirmLabel: 'Zerar Sequencial',
         onConfirm: () => {
           config.seqCounters[targetMonth] = 1;
           saveConfig();
           renderNextSeq();
-          toast(`Sequencial de ${label} zerado. Próximo exame: #1.`);
+          toast(`Sequencial de ${label} zerado. Próximo exame: #${nextSeqFor(targetMonth)}.`);
         }
       });
     });
