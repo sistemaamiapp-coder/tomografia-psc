@@ -1673,6 +1673,30 @@
       });
     });
 
+    $('#btnExportBackup').addEventListener('click', () => {
+      if (!records.length) {
+        toast('Nenhum exame registrado neste navegador para exportar.', 'warn');
+        return;
+      }
+      const blob = new Blob([JSON.stringify({
+        app: 'tomografia-psc',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        totalRecords: records.length,
+        seqCounters: config.seqCounters,
+        records
+      }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `tomografia-backup-${todayISO()}.json`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      toast(`Backup de ${records.length} registro(s) baixado.`);
+    });
+
     $('#search').addEventListener('input', e => {
       ui.search = e.target.value;
       ui.limit = PAGE_SIZE;

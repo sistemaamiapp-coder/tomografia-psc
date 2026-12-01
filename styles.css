@@ -137,7 +137,24 @@ body {
 }
 .brand-text .eyebrow { margin-top: 5px; color: var(--muted-2); letter-spacing: 0.22em; }
 
-.btn-reset { margin-left: auto; flex: none; }
+.topbar-actions { margin-left: auto; display: flex; gap: 10px; flex: none; }
+.btn-reset { flex: none; }
+
+/* ---------- storage notice ---------- */
+.storage-note-wrap { padding-top: 14px; }
+.storage-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 14px;
+  border: 1px solid var(--amber-line);
+  border-radius: 12px;
+  background: var(--amber-soft);
+}
+.storage-note svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--amber); }
+.storage-note p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--text-2); }
+.storage-note strong { color: var(--text); font-weight: 600; }
+.storage-note a { color: var(--cyan); text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
 
 /* ---------- day strip ---------- */
 .daybar {
@@ -973,6 +990,8 @@ button:focus:not(:focus-visible) { outline: none; }
   .brand-logo { height: 42px; max-width: 220px; }
   .brand-text h1 { font-size: 16px; }
   .brand-text .eyebrow { font-size: 9px; letter-spacing: 0.16em; }
+  .topbar-actions { margin-left: 0; width: 100%; }
+  .topbar-actions .btn { flex: 1; }
   .btn-reset { padding: 9px 13px; font-size: 12px; }
   .btn-reset svg { width: 16px; height: 16px; }
   .stats { grid-template-columns: 1fr; }

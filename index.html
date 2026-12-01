@@ -18,12 +18,31 @@
       <h1>Sistema de Exames de Tomografia</h1>
       <p class="eyebrow">Digital Lightbox · Precisão Diagnóstica</p>
     </div>
-    <button type="button" class="btn btn-amber btn-reset" id="btnResetSeq">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36M3 4v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Zerar<br>Sequencial</span>
-    </button>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-amber btn-reset" id="btnResetSeq">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36M3 4v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Zerar<br>Sequencial</span>
+      </button>
+      <button type="button" class="btn btn-amber btn-reset" id="btnExportBackup">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Backup<br>JSON</span>
+      </button>
+    </div>
   </div>
 </header>
+
+<div class="container storage-note-wrap">
+  <div class="storage-note" role="note">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3Zm0 6v5m0 3h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p>
+      <strong>Estes registros ficam salvos só no navegador deste computador.</strong>
+      Se o equipamento for reiniciado ou o navegador limpo, os exames somem.
+      O sistema com banco de dados compartilhado — o mesmo registro em todos os computadores — está em
+      <a href="https://tomografia-exames-f04w9wpuzyz.qoder.website" target="_blank" rel="noopener">tomografia-exames-f04w9wpuzyz.qoder.website</a>.
+      Use <em>Backup JSON</em> para levar os exames antigos para o banco.
+    </p>
+  </div>
+</div>
 
 <div class="daybar">
   <div class="container daybar-inner">
