@@ -154,18 +154,16 @@ body {
 .storage-note svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--amber); }
 .storage-note p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--text-2); }
 .storage-note strong { color: var(--text); font-weight: 600; }
-.storage-note a { color: var(--cyan); text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
+.storage-note-body a { color: var(--cyan); text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
 .storage-note-body { flex: 1 1 auto; min-width: 0; }
 .storage-note-cta {
   flex: none;
   align-self: center;
   text-decoration: none;
-  color: #04161a;
   font-size: 12.5px;
   line-height: 1.25;
   padding: 10px 14px;
   text-align: left;
-  word-break: normal;
 }
 .storage-note-cta svg { width: 16px; height: 16px; color: #04161a; margin-top: 0; }
 
