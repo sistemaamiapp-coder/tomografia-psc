@@ -32,14 +32,15 @@
 </header>
 
 <div class="container storage-note-wrap">
-  <div class="storage-note" role="note">
+  <div class="storage-note storage-note-retired" role="note">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3Zm0 6v5m0 3h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div class="storage-note-body">
       <p>
-        <strong>Esta página salva os exames só no navegador deste computador.</strong>
-        Se o equipamento reiniciar ou o navegador for limpo, os registros somem.
-        No sistema compartilhado o mesmo exame aparece em todos os computadores, e o
-        <em>Backup JSON</em> serve para levar os exames antigos para lá.
+        <strong>Este endereço não lança mais exames.</strong>
+        Desde 01/12/2026 o registro acontece só no sistema compartilhado: o mesmo exame aparece
+        em todos os computadores e cada lançamento deixa cópia no servidor, mesmo se o computador
+        for reiniciado. Os exames já guardados <em>deste</em> navegador continuam abertos aqui para
+        consulta; se ainda houver exame antigo sem banco, baixe o <em>Backup JSON</em> e envie o arquivo.
       </p>
     </div>
     <a class="btn btn-primary storage-note-cta" href="https://tomografia-exames-f04w9wpuzyz.qoder.website" target="_blank" rel="noopener">
@@ -66,7 +67,7 @@
       <div class="form-head">
         <div>
           <p class="eyebrow accent">Registro</p>
-          <h2>Novo Exame</h2>
+          <h2>Novo Exame <span class="retired-tag">desativado aqui</span></h2>
         </div>
         <div class="seq-box" title="Próximo número sequencial do mês selecionado">
           <p class="eyebrow">Nº Seq.</p>

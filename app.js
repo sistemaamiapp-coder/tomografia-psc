@@ -1636,7 +1636,7 @@
 
   /* ---------------- events ---------------- */
   function bindEvents() {
-    $('#examForm').addEventListener('submit', handleSubmit);
+    if (!RETIRED) $('#examForm').addEventListener('submit', handleSubmit);
     $('#examForm').addEventListener('input', e => {
       if (e.target.matches('input, select, textarea')) e.target.classList.remove('invalid');
     });
@@ -1722,6 +1722,10 @@
       const btn = e.target.closest('[data-act]');
       if (!btn) return;
       const { act, id, exam } = btn.dataset;
+      if (RETIRED) {
+        toast('Lançar, editar e excluir acontece no sistema compartilhado.', 'warn');
+        return;
+      }
       if (act === 'edit') openEdit(id);
       else if (act === 'del') confirmDeleteRecord(id);
       else if (act === 'del-exam') confirmDeleteExam(id, exam);
@@ -1752,6 +1756,20 @@
     });
   }
 
+  /* ---------------- retirement ---------------- */
+  // Desde 01/12/2026 o lançamento vive só no banco compartilhado. A página continua
+  // aberta para consultar o que ainda está neste navegador e baixar o JSON de resgate.
+  const RETIRED = true;
+
+  function retirePage() {
+    $('.form-card').classList.add('form-retired');
+    $('#examForm').querySelectorAll('input, select, textarea, button').forEach(el => {
+      el.disabled = true;
+    });
+    $('#btnResetSeq').disabled = true;
+    $('#btnResetSeq').title = 'Zerar o sequencial só no sistema compartilhado';
+  }
+
   /* ---------------- init ---------------- */
   function init() {
     records = loadRecords();
@@ -1773,6 +1791,7 @@
 
     setupExamEditor($('#examRows'), []);
     bindEvents();
+    if (RETIRED) retirePage();
     renderAll();
 
     setInterval(renderFormTime, 30000);

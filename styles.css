@@ -166,6 +166,29 @@ body {
   text-align: left;
 }
 .storage-note-cta svg { width: 16px; height: 16px; color: #04161a; margin-top: 0; }
+.storage-note-retired { border-color: var(--cyan-line); background: var(--cyan-soft); }
+.storage-note-retired svg { color: var(--cyan); }
+.retired-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 3px 8px;
+  border: 1px solid var(--muted-3);
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.07);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 3px;
+  white-space: nowrap;
+}
+.form-retired { opacity: 0.78; }
+.form-retired input:disabled,
+.form-retired select:disabled,
+.form-retired textarea:disabled,
+.form-retired button:disabled { cursor: not-allowed; }
 
 /* ---------- day strip ---------- */
 .daybar {
@@ -487,6 +510,9 @@ select option { background: #0b0e13; color: var(--text); }
 }
 .btn-amber:hover { background: rgba(245, 165, 36, 0.14); }
 .btn-amber svg { width: 18px; height: 18px; margin-right: 2px; }
+.btn-amber:disabled,
+.btn-cyan-ghost:disabled { opacity: 0.42; }
+.btn-amber:disabled:hover { background: var(--amber-soft); }
 .btn-amber.confirm {
   background: rgba(245, 165, 36, 0.16);
   border-color: rgba(245, 165, 36, 0.6);
